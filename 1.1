@@ -1,0 +1,412 @@
+import React, { useState } from 'react';
+import { Menu, X, Brain, BookOpen, Users, Mail, MessageCircle, CheckCircle, Star } from 'lucide-react';
+
+export default function AICourseLanding() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formStatus, setFormStatus] = useState('');
+
+  const whatsappLink = "https://wa.me/5211234567890?text=Hola!%20Quiero%20más%20información%20sobre%20el%20curso%20de%20IA";
+
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setIsMenuOpen(false);
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setFormStatus('Mensaje enviado! Te contactaremos pronto.');
+    setFormData({ name: '', email: '', message: '' });
+    setTimeout(() => setFormStatus(''), 3000);
+  };
+
+  const modules = [
+    { title: "Fundamentos de IA", desc: "Conceptos básicos, historia y aplicaciones modernas" },
+    { title: "Machine Learning", desc: "Algoritmos supervisados y no supervisados" },
+    { title: "Redes Neuronales", desc: "Deep Learning y arquitecturas avanzadas" },
+    { title: "Procesamiento de Lenguaje", desc: "NLP, ChatGPT y modelos de lenguaje" },
+    { title: "Visión por Computadora", desc: "Reconocimiento de imágenes y videos" },
+    { title: "Ética en IA", desc: "Responsabilidad, sesgos y futuro de la IA" }
+  ];
+
+  const testimonials = [
+    {
+      name: "María González",
+      role: "Data Analyst",
+      text: "El mejor curso de IA que he tomado. Contenido actualizado y profesores expertos. Ahora trabajo en una empresa tech gracias a lo aprendido.",
+      rating: 5
+    },
+    {
+      name: "Carlos Ruiz",
+      role: "Desarrollador",
+      text: "Desde cero hasta crear mis propios modelos. La metodología es excelente y el soporte durante el curso fue increíble.",
+      rating: 5
+    },
+    {
+      name: "Ana Martínez",
+      role: "Emprendedora",
+      text: "Implementé IA en mi negocio gracias a este curso. ROI impresionante. Lo recomiendo 100%.",
+      rating: 5
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navbar */}
+      <nav className="fixed top-0 w-full bg-white shadow-sm z-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-2">
+              <Brain className="w-8 h-8 text-blue-600" />
+              <span className="text-xl font-bold text-gray-900">Curso IA Pro</span>
+            </div>
+            
+            <div className="hidden md:flex space-x-8">
+              <button onClick={() => scrollToSection('inicio')} className="text-gray-700 hover:text-blue-600 transition">
+                Inicio
+              </button>
+              <button onClick={() => scrollToSection('contenido')} className="text-gray-700 hover:text-blue-600 transition">
+                Contenido
+              </button>
+              <button onClick={() => scrollToSection('testimonios')} className="text-gray-700 hover:text-blue-600 transition">
+                Testimonios
+              </button>
+              <button onClick={() => scrollToSection('contacto')} className="text-gray-700 hover:text-blue-600 transition">
+                Contacto
+              </button>
+            </div>
+
+            <button 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="md:hidden text-gray-700"
+            >
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-t">
+            <div className="px-4 py-3 space-y-3">
+              <button onClick={() => scrollToSection('inicio')} className="block w-full text-left text-gray-700 hover:text-blue-600">
+                Inicio
+              </button>
+              <button onClick={() => scrollToSection('contenido')} className="block w-full text-left text-gray-700 hover:text-blue-600">
+                Contenido
+              </button>
+              <button onClick={() => scrollToSection('testimonios')} className="block w-full text-left text-gray-700 hover:text-blue-600">
+                Testimonios
+              </button>
+              <button onClick={() => scrollToSection('contacto')} className="block w-full text-left text-gray-700 hover:text-blue-600">
+                Contacto
+              </button>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section id="inicio" className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                Aprende Inteligencia Artificial desde cero en 12 semanas
+              </h1>
+              <p className="text-lg text-gray-600 mb-8">
+                Domina las tecnologías más demandadas del mercado. Desde Machine Learning hasta ChatGPT. 
+                Certificado profesional al finalizar.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <a 
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-green-500 to-cyan-500 text-white font-semibold rounded-lg hover:from-green-600 hover:to-cyan-600 transition shadow-lg"
+                >
+                  <MessageCircle className="w-5 h-5 mr-2" />
+                  Más información por WhatsApp
+                </a>
+                <button 
+                  onClick={() => scrollToSection('contenido')}
+                  className="px-8 py-4 bg-white text-blue-600 font-semibold rounded-lg border-2 border-blue-600 hover:bg-blue-50 transition"
+                >
+                  Ver Contenido
+                </button>
+              </div>
+              <div className="mt-8 flex items-center gap-8 text-sm text-gray-600">
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <span>100% Online</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <span>Certificado</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <span>Soporte 24/7</span>
+                </div>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="bg-gradient-to-br from-blue-100 to-cyan-100 rounded-2xl p-8 shadow-xl">
+                <img 
+                  src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop" 
+                  alt="Inteligencia Artificial"
+                  className="rounded-lg w-full h-auto"
+                />
+              </div>
+              <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg">
+                <div className="flex items-center gap-3">
+                  <Users className="w-8 h-8 text-blue-600" />
+                  <div>
+                    <div className="font-bold text-2xl text-gray-900">500+</div>
+                    <div className="text-sm text-gray-600">Alumnos</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contenido del Curso */}
+      <section id="contenido" className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <BookOpen className="w-12 h-12 text-blue-600 mx-auto mb-4" />
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Contenido del Curso
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Un programa completo diseñado para llevarte de principiante a experto en IA
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {modules.map((module, index) => (
+              <div 
+                key={index}
+                className="bg-gradient-to-br from-blue-50 to-white p-6 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="bg-blue-600 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold flex-shrink-0">
+                    {index + 1}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-gray-900 mb-2">{module.title}</h3>
+                    <p className="text-sm text-gray-600">{module.desc}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonios */}
+      <section id="testimonios" className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <Star className="w-12 h-12 text-blue-600 mx-auto mb-4" />
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Lo que dicen nuestros alumnos
+            </h2>
+            <p className="text-lg text-gray-600">
+              Historias reales de éxito
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <div key={index} className="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition">
+                <div className="flex gap-1 mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <p className="text-gray-700 mb-4 italic">"{testimonial.text}"</p>
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold">
+                    {testimonial.name.charAt(0)}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-gray-900">{testimonial.name}</div>
+                    <div className="text-sm text-gray-600">{testimonial.role}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contacto */}
+      <section id="contacto" className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <Mail className="w-12 h-12 text-blue-600 mx-auto mb-4" />
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Contáctanos
+            </h2>
+            <p className="text-lg text-gray-600">
+              ¿Tienes preguntas? Estamos aquí para ayudarte
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Nombre
+                </label>
+                <input
+                  type="text"
+                  value={formData.name}
+                  onChange={(e) => setFormData({...formData, name: e.target.value})}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Tu nombre completo"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Correo Electrónico
+                </label>
+                <input
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="tu@email.com"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Mensaje
+                </label>
+                <textarea
+                  rows={4}
+                  value={formData.message}
+                  onChange={(e) => setFormData({...formData, message: e.target.value})}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Cuéntanos en qué podemos ayudarte..."
+                />
+              </div>
+              <button
+                onClick={handleSubmit}
+                className="w-full px-8 py-4 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition"
+              >
+                Enviar Mensaje
+              </button>
+              {formStatus && (
+                <div className="text-green-600 text-center font-medium">
+                  {formStatus}
+                </div>
+              )}
+            </div>
+
+            <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-8 rounded-xl">
+              <h3 className="font-bold text-xl text-gray-900 mb-6">
+                O escríbenos directamente
+              </h3>
+              <div className="space-y-4">
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-4 bg-white rounded-lg hover:shadow-md transition"
+                >
+                  <MessageCircle className="w-6 h-6 text-green-500" />
+                  <div>
+                    <div className="font-semibold text-gray-900">WhatsApp</div>
+                    <div className="text-sm text-gray-600">Respuesta inmediata</div>
+                  </div>
+                </a>
+                <div className="p-4 bg-white rounded-lg">
+                  <Mail className="w-6 h-6 text-blue-500 mb-2" />
+                  <div className="font-semibold text-gray-900">Email</div>
+                  <div className="text-sm text-gray-600">contacto@cursoiapro.com</div>
+                </div>
+              </div>
+              <div className="mt-6 p-4 bg-white rounded-lg">
+                <div className="font-semibold text-gray-900 mb-2">Horario de atención</div>
+                <div className="text-sm text-gray-600">
+                  Lunes a Viernes: 9:00 - 18:00<br/>
+                  Sábados: 10:00 - 14:00
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 mb-8">
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <Brain className="w-8 h-8 text-cyan-400" />
+                <span className="text-xl font-bold">Curso IA Pro</span>
+              </div>
+              <p className="text-gray-400 text-sm">
+                Transformando vidas a través de la educación en Inteligencia Artificial.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Enlaces Rápidos</h4>
+              <div className="space-y-2 text-sm text-gray-400">
+                <button onClick={() => scrollToSection('inicio')} className="block hover:text-cyan-400 transition">
+                  Inicio
+                </button>
+                <button onClick={() => scrollToSection('contenido')} className="block hover:text-cyan-400 transition">
+                  Contenido
+                </button>
+                <button onClick={() => scrollToSection('testimonios')} className="block hover:text-cyan-400 transition">
+                  Testimonios
+                </button>
+                <button onClick={() => scrollToSection('contacto')} className="block hover:text-cyan-400 transition">
+                  Contacto
+                </button>
+              </div>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Síguenos</h4>
+              <div className="flex gap-4">
+                <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-cyan-500 transition">
+                  <span className="text-xl">f</span>
+                </a>
+                <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-cyan-500 transition">
+                  <span className="text-xl">𝕏</span>
+                </a>
+                <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-cyan-500 transition">
+                  <span className="text-xl">in</span>
+                </a>
+                <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-cyan-500 transition">
+                  <span className="text-xl">IG</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
+            <p>&copy; 2025 Curso IA Pro. Todos los derechos reservados.</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* WhatsApp Floating Button */}
+      <a
+        href={whatsappLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition hover:scale-110 z-40"
+      >
+        <MessageCircle className="w-7 h-7 text-white" />
+      </a>
+    </div>
+  );
+}
